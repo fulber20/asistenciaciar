@@ -1,0 +1,60 @@
+  body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #062A56; /* Gradiente gris-azul corporativo */
+            overflow: hidden;
+        }
+
+        .spalash {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .spalash img {
+            width: 25vw; /* Escala con el tamaño de la pantalla */
+            min-width: 200px; /* Mínimo para pantallas pequeñas */
+            max-width: 500px; /* Máximo para pantallas ultra grandes */
+            height: auto;
+            border-radius: 50%; /* Asegura que el logo se vea circular */
+            animation: ringReveal 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            opacity: 0;
+            transform: scale(0.7) rotate(0deg);
+            filter: blur(6px);
+            clip-path: circle(0% at 50% 50%); /* Comienza como un círculo pequeño */
+        }
+
+        @keyframes ringReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) rotate(0deg);
+                filter: blur(6px);
+                clip-path: circle(0% at 50% 50%); /* Círculo pequeño en el centro */
+            }
+            40% {
+                opacity: 0.5;
+                transform: scale(1.05) rotate(15deg); /* Giro sutil */
+                filter: blur(2px);
+                clip-path: circle(30% at 50% 50%); /* Anillo se expande */
+            }
+            70% {
+                opacity: 0.8;
+                transform: scale(0.98) rotate(5deg);
+                filter: blur(0.5px);
+                clip-path: circle(60% at 50% 50%); /* Logo casi completo */
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: blur(0);
+                clip-path: circle(100% at 50% 50%); /* Logo completamente visible */
+               
+            }
+        }

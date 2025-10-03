@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="css/panel.css">
+  <title>Panel Principal - Sistema de Asistencia CIAR</title>
+  <style>
+    
+  </style>
+</head>
+<body>
+  <main class="content-todo">
+    <div class="logo-img">
+      <img src="logo2.png" alt="Logo del Sistema de Asistencia CIAR">
+    </div>
+    <div class="content">
+      <div class="sub-header">
+        <h2>Asistencia CIAR</h2>
+      </div>
+      <span>¡Hola! Gracias por ser parte de CIAR. Marca tu asistencia y sigue avanzando hacia tus metas con compromiso y energía.</span>
+      <div class="info">
+        <div class="sect-calendar"><i class="fas fa-calendar"></i> 30/09/2025</div>
+        <div class="sect-hora"><i class="fas fa-clock"></i> 15:02</div>
+      </div>
+      <form id="idForm">
+        <input type="text" name="userId" id="userId" placeholder="Ingrese su ID">
+        <button type="submit" aria-label="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+      </form>
+    </div>
+    <div class="verifcicacion-regstro" id="info" style="display: none;">
+      <p>Personal</p>
+      <p>ID de trabajo: 33315248<br>Nombre: Ana Maria<br>Apellido: Lopez Garcia<br>Rol: Diseño</p>
+      <span>Registrar: 11:15:30</span>
+      <button class="action-btn" data-action="entrada">Entrada</button>
+      <button class="action-btn" data-action="salida">Salida</button>
+      <span>¡La puntualidad te impulsa, el esfuerzo te define!</span>
+    </div>
+    <div class="confirmacion-register" id="confirmacion" style="display: none;">
+      <p>5 seg..</p>
+      <h2>Registro de Asistencia o salida Exitosa</h2>
+      <p id="confirmDetails">id: 33315248<br>nombre: Ana Maria Lopez Garcia<br>Hora de ingreso: 11:15:20 de 11:30 - Entrada</p>
+      <span>¡La puntualidad te impulsa, el esfuerzo te define!</span>
+    </div>
+  </main>
+  <script>
+    const idForm = document.getElementById('idForm');
+    const userIdInput = document.getElementById('userId');
+    const content = document.querySelector('.content');
+    const verification = document.getElementById('info');
+    const confirmation = document.getElementById('confirmacion');
+    const confirmDetails = document.getElementById('confirmDetails');
+    const actionButtons = document.querySelectorAll('.action-btn');
+
+    idForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (userIdInput.value) {
+        content.style.display = 'none';
+        verification.style.display = 'block';
+      }
+    });
+
+    actionButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const action = button.getAttribute('data-action');
+        const time = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        confirmDetails.innerHTML = `id: 33315248<br>nombre: Ana Maria Lopez Garcia<br>Hora de ingreso: ${time} - ${action.charAt(0).toUpperCase() + action.slice(1)}`;
+        verification.style.display = 'none';
+        confirmation.style.display = 'block';
+        setTimeout(() => {
+          confirmation.style.display = 'none';
+          content.style.display = 'block';
+          userIdInput.value = '';
+        }, 5000); // Hide after 5 seconds
+      });
+    });
+  </script>
+</body>
+</html>

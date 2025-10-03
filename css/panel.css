@@ -1,0 +1,236 @@
+  body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #062A56; /* Gradiente gris-azul corporativo */
+            overflow: hidden;
+        }
+
+.content-todo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      top: -100px;
+      width: 100%;
+      padding: 1.5rem 0; /* Padding vertical solo, sin limitar ancho */
+    }
+
+    .logo-img {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo-img img {
+      width: 19vw; /* Escala con el tamaño de la pantalla */
+      min-width: 150px; /* Mínimo ajustado */
+      max-width: 300px; /* Máximo ajustado */
+      height: auto;
+      border-radius: 50%; /* Asegura forma circular */
+    }
+
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      height: 350px;
+      max-width: 600px; /* Límite opcional para el contenido interno */
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .sub-header {
+      background: #facd32; /* Amarillo corporativo */
+      height: 50px;
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0; /* Sin margen inferior */
+    }
+
+    .content h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      padding: 0.5rem 0; /* Padding interno reducido */
+      color: #062A56; /* Azul oscuro */
+    }
+
+    .content span {
+      font-size: 1.1rem;
+      font-weight: 300;
+      position: relative;
+      top: 10px;
+      line-height: 1.5;
+      margin: 0 0 1.5rem;
+      color: #062A56; /* Azul oscuro */
+      padding: 0 1rem; /* Padding interno para el texto */
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column; /* Apilado vertical */
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+      max-width: 300px; /* Centrado razonable */
+    }
+
+    .sect-calendar {
+      border: 2px solid #facd32; /* Borde amarillo */
+      color: #000; /* Negro para contraste */
+      height: 40px;
+      position: relative;
+      top: 10px;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sect-hora {
+      border: 2px solid #facd32; /* Borde amarillo */
+      color: #000; /* Negro para contraste */
+      height: 40px;
+      border-radius: 0 0 10px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info i {
+      margin-right: 0.5rem;
+      color:#062A56; 
+    }
+
+    form {
+      display: flex;
+      gap: 0; /* Sin espacio entre input y botón */
+      width: 100%;
+      max-width: 400px;
+    }
+
+    input {
+      flex: 1;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 2px solid #062A56; /* Borde azul oscuro */
+      border-right: none; /* Une con el botón */
+      border-radius: 8px 0 0 8px;
+      background: #ffffff;
+      color: #1f2937;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input::placeholder {
+      color: #9ca3af;
+    }
+
+    input:focus {
+      border-color: #3b82f6; /* Azul más claro al enfocar */
+    }
+
+    button {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid #062A56; 
+      border-left: none; /* Une con el input */
+      border-radius: 0 8px 8px 0;
+      background: #facd32; /* Amarillo corporativo */
+      color: #062A56; /* Azul oscuro */
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #facc15; /* Variación de amarillo más clara */
+    }
+
+    button i {
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .logo-img img {
+        width: 35vw;
+        max-width: 300px;
+      }
+
+      .content h2 {
+        font-size: 1.5rem;
+      }
+
+      .content span {
+        font-size: 0.9rem;
+      }
+
+      .info {
+        max-width: 100%; /* Se expande en pantallas pequeñas */
+      }
+
+      form {
+        max-width: 100%;
+      }
+    }
+    .verifcicacion-regstro, .confirmacion-register {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.verifcicacion-regstro p, .confirmacion-register p {
+  margin: 0.5rem 0;
+}
+
+.verifcicacion-regstro span, .confirmacion-register span {
+  font-size: 1rem;
+  color: #062A56;
+  margin-top: 1rem;
+}
+
+.verifcicacion-regstro button {
+  padding: 0.5rem 1rem;
+  margin: 0.5rem;
+  background: #facd32;
+  border: 2px solid #062A56;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.verifcicacion-regstro button:hover {
+  background: #facc15;
+}
+
+.confirmacion-register h2 {
+  color: #062A56;
+  margin: 0.5rem 0;
+}
+
+.confirmacion-register p {
+  color: #000;
+}
+
+.confirmacion-register .success {
+  color: green;
+  font-size: 2rem;
+}
